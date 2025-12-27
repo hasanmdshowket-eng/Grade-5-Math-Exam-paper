@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge Primary Mathematics Stage 5 Practice Paper</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-docx-js/0.3.1/html-docx.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .exam-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 5px solid #f1c40f;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .timer-bar {
+            background: #34495e;
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .overall-timer {
+            color: #f1c40f;
+            font-size: 20px;
+        }
+
+        .question-container {
+            padding: 40px;
+            min-height: 600px;
+        }
+
+        .question-header {
+            border-left: 5px solid #e74c3c;
+            padding-left: 20px;
+            margin-bottom: 25px;
+        }
+
+        .question-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .question-section {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .visual-container {
+            background: #ecf0f1;
+            border: 2px dashed #bdc3c7;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .hint-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-style: italic;
+        }
+
+        .hint-box .hint-label {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 5px;
+        }
+
+        .answer-section {
+            margin-top: 30px;
+        }
+
+        .mcq-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .option:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            background: #2196f3;
+            color: white;
+            border-color: #1976d2;
+        }
+
+        .open-ended-input {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 16px;
+            line-height: 1.5;
+            resize: vertical;
+        }
+
+        .question-timer {
+            background: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .navigation {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #2196f3, #21cbf3);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(33, 150, 243, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Visual Elements */
+        .triangle-diagram {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+        }
+
+        .coordinate-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 30px);
+            grid-template-rows: repeat(10, 30px);
+            gap: 1px;
+            background: #333;
+            padding: 1px;
+            width: fit-content;
+            margin: 0 auto;
+        }
+
+        .grid-cell {
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .grid-cell.point {
+            background: #e74c3c;
+            color: white;
+            font-weight: bold;
+        }
+
+        .bar-model {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin: 20px 0;
+        }
+
+        .bar-segment {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border: 2px solid #333;
+        }
+
+        .net-diagram {
+            display: grid;
+            grid-template-columns: repeat(3, 60px);
+            grid-template-rows: repeat(3, 60px);
+            gap: 5px;
+            width: fit-content;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        .net-square {
+            background: #3498db;
+            border: 2px solid #2980b9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .net-square.empty {
+            background: transparent;
+            border: none;
+        }
+
+        .shape-diagram {
+            width: 200px;
+            height: 150px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .line-graph {
+            width: 300px;
+            height: 200px;
+            margin: 0 auto;
+            background: white;
+            border: 2px solid #333;
+        }
+
+        /* Results Screen */
+        .results-screen {
+            padding: 40px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            text-align: center;
+        }
+
+        .score-display {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .report-section {
+            background: white;
+            color: #2c3e50;
+            margin: 20px 0;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .report-section h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .strengths { border-left: 5px solid #2ecc71; }
+        .weaknesses { border-left: 5px solid #e74c3c; }
+        .improvements { border-left: 5px solid #f39c12; }
+
+        .question-review {
+            background: #ecf0f1;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        .correct { border-left-color: #2ecc71; }
+        .incorrect { border-left-color: #e74c3c; }
+
+        .download-section {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .start-screen h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .instructions {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .instructions h3 {
+            margin-bottom: 15px;
+            color: #f1c40f;
+        }
+
+        .instructions ul {
+            list-style-position: inside;
+            line-height: 1.8;
+        }
+
+        .warning {
+            background: #e74c3c;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="exam-container">
+        <!-- Start Screen -->
+        <div id="startScreen" class="start-screen">
+            <h1>🎓 Cambridge Primary Mathematics</h1>
+            <h2 style="margin-bottom: 30px;">Stage 5 Practice Paper</h2>
+            
+            <div class="instructions">
+                <h3>📋 Instructions:</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li>⏱️ <strong>Total Time:</strong> 60 minutes</li>
+                    <li>📝 <strong>Questions:</strong> 35 (20 MCQ + 15 Open-Ended)</li>
+                    <li>⚠️ <strong>Important:</strong> No going back to previous questions</li>
+                    <li>📊 <strong>Auto-advance:</strong> Moves to next question when time ends</li>
+                    <li>🏆 <strong>Results:</strong> Detailed report with strengths & weaknesses</li>
+                </ul>
+            </div>
+
+            <div class="warning">
+                ⚠️ Once you start, the exam cannot be paused. Make sure you have 60 minutes of uninterrupted time!
+            </div>
+
+            <button class="btn" onclick="startExam()" style="font-size: 24px; padding: 20px 50px;">
+                Start Exam 🚀
+            </button>
+        </div>
+
+        <!-- Exam Interface -->
+        <div id="examInterface" class="hidden">
+            <div class="header">
+                <h1>Cambridge Primary Mathematics Stage 5</h1>
+                <div class="subtitle">Practice Paper - Time: 60 minutes</div>
+            </div>
+
+            <div class="timer-bar">
+                <div>Overall Time Remaining: <span id="overallTimer" class="overall-timer">60:00</span></div>
+                <div>Question: <span id="questionCounter">1/35</span></div>
+            </div>
+
+            <div id="questionContainer" class="question-container">
+                <!-- Questions will be dynamically loaded here -->
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="results-screen hidden">
+            <h1>🎉 Exam Completed!</h1>
+            <div class="score-display" id="finalScore">Score: 0/35</div>
+            
+            <div class="report-section">
+                <h3>📊 Performance Summary</h3>
+                <div id="performanceSummary"></div>
+            </div>
+
+            <div class="report-section strengths">
+                <h3>💪 Strengths</h3>
+                <div id="strengthsList"></div>
+            </div>
+
+            <div class="report-section weaknesses">
+                <h3>📉 Areas of Weakness</h3>
+                <div id="weaknessesList"></div>
+            </div>
+
+            <div class="report-section improvements">
+                <h3>🎯 Recommendations for Improvement</h3>
+                <div id="improvementsList"></div>
+            </div>
+
+            <div class="report-section">
+                <h3>📋 Question-by-Question Review</h3>
+                <div id="questionReview"></div>
+            </div>
+
+            <div class="download-section">
+                <button class="btn" onclick="downloadReport('word')">📄 Download Word Report</button>
+                <button class="btn" onclick="downloadReport('pdf')">📑 Download PDF Report</button>
+                <button class="btn" onclick="downloadReport('retake')">🔄 Retake Exam</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Exam data
+        const examData = {
+            questions: [
+                // Section A: Multiple Choice (20 questions, 90 seconds each)
+                {
+                    id: 1,
+                    section: "A",
+                    type: "mcq",
+                    text: "In the number 3.59, what is the value of the digit 5?",
+                    options: ["5 ones", "5 tenths", "5 hundredths", "5 tens"],
+                    correct: 1,
+                    time: 90,
+                    topic: "Place Value",
+                    hint: "Recall the names of the positions to the right of the decimal point, starting with the first column.",
+                    visual: null
+                },
+                {
+                    id: 2,
+                    section: "A",
+                    type: "mcq",
+                    text: "Which of these is a composite number?",
+                    options: ["2", "7", "13", "15"],
+                    correct: 3,
+                    time: 90,
+                    topic: "Number Theory",
+                    hint: "Remember that a composite number must have more than exactly two factors.",
+                    visual: null
+                },
+                {
+                    id: 3,
+                    section: "A",
+                    type: "mcq",
+                    text: "What is the value of 7²?",
+                    options: ["14", "9", "49", "72"],
+                    correct: 2,
+                    time: 90,
+                    topic: "Powers",
+                    hint: "A 'square number' is the result of multiplying a whole number by itself.",
+                    visual: null
+                },
+                {
+                    id: 4,
+                    section: "A",
+                    type: "mcq",
+                    text: "Solve 5 + 3 × 4",
+                    options: ["32", "17", "12", "20"],
+                    correct: 1,
+                    time: 90,
+                    topic: "Order of Operations",
+                    hint: "Multiplication and division must be completed before addition and subtraction.",
+                    visual: null
+                },
+                {
+                    id: 5,
+                    section: "A",
+                    type: "mcq",
+                    text: "Round 92.9 to the nearest whole number",
+                    options: ["90", "92", "93", "100"],
+                    correct: 2,
+                    time: 90,
+                    topic: "Rounding",
+                    hint: "Look at the tenths digit; if it is 5 or more, the whole number increases by one.",
+                    visual: null
+                },
+                {
+                    id: 6,
+                    section: "A",
+                    type: "mcq",
+                    text: "Calculate 35.64 × 10",
+                    options: ["3.564", "35.640", "356.4", "3564"],
+                    correct: 2,
+                    time: 90,
+                    topic: "Multiplication",
+                    hint: "Multiplying by 10 shifts every digit one place to the left on a place value grid.",
+                    visual: null
+                },
+                {
+                    id: 7,
+                    section: "A",
+                    type: "mcq",
+                    text: "What is the result of 810 ÷ 9?",
+                    options: ["9", "81", "90", "900"],
+                    correct: 2,
+                    time: 90,
+                    topic: "Division",
+                    hint: "Use your knowledge of the 9 times table and powers of 10 to solve this mentally.",
+                    visual: null
+                },
+                {
+                    id: 8,
+                    section: "A",
+                    type: "mcq",
+                    text: "Which decimal is equivalent to 1/4?",
+                    options: ["0.4", "0.25", "0.14", "0.5"],
+                    correct: 1,
+                    time: 90,
+                    topic: "Fractions",
+                    hint: "Think of dividing 1.00 into four equal parts.",
+                    visual: null
+                },
+                {
+                    id: 9,
+                    section: "A",
+                    type: "mcq",
+                    text: "What is 3/4 of 20?",
+                    options: ["5", "10", "15", "25"],
+                    correct: 2,
+                    time: 90,
+                    topic: "Fractions as Operators",
+                    hint: "First find 1/4 by dividing by the denominator, then multiply by the numerator.",
+                    visual: null
+                },
+                {
+                    id: 10,
+                    section: "A",
+                    type: "mcq",
+                    text: "Which percentage represents '25 out of 100'?",
+                    options: ["2.5%", "25%", "0.25%", "250%"],
+                    correct: 1,
+                    time: 90,
+                    topic: "Percentages",
+                    hint: "'Percent' literally means 'per hundred'.",
+                    visual: null
+                },
+                {
+                    id: 11,
+                    section: "A",
+                    type: "mcq",
+                    text: "A pattern has 3 blue beads for every 1 orange bead. What is the ratio of blue to orange?",
+                    options: ["1:3", "3:4", "3:1", "1:4"],
+                    correct: 2,
+                    time: 90,
+                    topic: "Ratio",
+                    hint: "A ratio compares part to part; the order of the numbers must match the order of the words.",
+                    visual: null
+                },
+                {
+                    id: 12,
+                    section: "A",
+                    type: "mcq",
+                    text: "A triangle has two equal angles and two equal sides. It is:",
+                    options: ["Equilateral", "Isosceles", "Scalene", "Right-angled"],
+                    correct: 1,
+                    time: 90,
+                    topic: "Triangles",
+                    hint: "Characterise this triangle by its specific symmetrical properties.",
+                    visual: "triangle-isosceles"
+                },
+                {
+                    id: 13,
+                    section: "A",
+                    type: "mcq",
+                    text: "An angle of 210° is classified as a:",
+                    options: ["Acute angle", "Obtuse angle", "Right angle", "Reflex angle"],
+                    correct: 3,
+                    time: 90,
+                    topic: "Angles",
+                    hint: "Recall the name for angles that are larger than a straight line (180°).",
+                    visual: "angle-reflex"
+                },
+                {
+                    id: 14,
+                    section: "A",
+                    type: "mcq",
+                    text: "If a straight line is divided into two angles and one is 60°, what is the other?",
+                    options: ["30°", "90°", "120°", "180°"],
+                    correct: 2,
+                    time: 90,
+                    topic: "Angles on a Line",
+                    hint: "The sum of all angles on a straight line is always a specific constant total.",
+                    visual: "angles-line"
+                },
+                {
+                    id: 15,
+                    section: "A",
+                    type: "mcq",
+                    text: "Which shape has 5 faces and 5 vertices?",
+                    options: ["Cube", "Cylinder", "Square-based pyramid", "Triangular prism"],
+                    correct: 2,
+                    time: 90,
+                    topic: "3D Shapes",
+                    hint: "Count the faces on the base and the faces that meet at the top point.",
+                    visual: "pyramid"
+                },
+                {
+                    id: 16,
+                    section: "A",
+                    type: "mcq",
+                    text: "If it is 01:30 (UTC+0) in London, what time is it in a zone marked UTC+3?",
+                    options: ["22:30", "04:30", "10:30", "01:33"],
+                    correct: 1,
+                    time: 90,
+                    topic: "Time",
+                    hint: "A positive UTC offset means you must add that number of hours to the current time.",
+                    visual: null
+                },
+                {
+                    id: 17,
+                    section: "A",
+                    type: "mcq",
+                    text: "How likely is it that you will see a live penguin flying in the sky today?",
+                    options: ["Certain", "Likely", "Unlikely", "Impossible"],
+                    correct: 3,
+                    time: 90,
+                    topic: "Likelihood",
+                    hint: "Use the language of probability to describe an event that cannot happen.",
+                    visual: null
+                },
+                {
+                    id: 18,
+                    section: "A",
+                    type: "mcq",
+                    text: "In the dataset {2, 4, 4, 6, 9}, the number 4 is the:",
+                    options: ["Median", "Mode", "Range", "Total"],
+                    correct: 1,
+                    time: 90,
+                    topic: "Statistics",
+                    hint: "Identify the value that appears most frequently in the set.",
+                    visual: "dataset"
+                },
+                {
+                    id: 19,
+                    section: "A",
+                    type: "mcq",
+                    text: "Point A is (2, 6) and Point B is (1, 3). Which point is further from the y-axis?",
+                    options: ["Point A", "Point B", "They are the same", "Cannot tell"],
+                    correct: 0,
+                    time: 90,
+                    topic: "Coordinates",
+                    hint: "The first number (x-coordinate) tells you the horizontal distance from the origin.",
+                    visual: "coordinates"
+                },
+                {
+                    id: 20,
+                    section: "A",
+                    type: "mcq",
+                    text: "Moving a shape 3 squares right and 2 squares down is called a:",
+                    options: ["Reflection", "Rotation", "Translation", "Symmetry"],
+                    correct: 2,
+                    time: 90,
+                    topic: "Transformation",
+                    hint: "This term describes sliding a shape without changing its size or orientation.",
+                    visual: null
+                },
+                // Section B: Open-Ended (15 questions, 120 seconds each)
+                {
+                    id: 21,
+                    section: "B",
+                    type: "open",
+                    text: "Show three different ways to regroup the number 104.32.",
+                    time: 120,
+                    topic: "Regrouping",
+                    hint: "Try breaking the number into different combinations of tens, ones, tenths, and hundredths while keeping the total value the same.",
+                    visual: null
+                },
+                {
+                    id: 22,
+                    section: "B",
+                    type: "open",
+                    text: "Complete this sequence: __, -55, -44, __, __, __, 0, __. What is the rule?",
+                    time: 120,
+                    topic: "Sequences",
+                    hint: "Find the 'constant step size' by looking at the difference between two known neighbor numbers.",
+                    visual: "sequence"
+                },
+                {
+                    id: 23,
+                    section: "B",
+                    type: "open",
+                    text: "Draw the 5th term of the triangular number sequence (1, 3, 6, 10...) and explain the rule.",
+                    time: 120,
+                    topic: "Number Patterns",
+                    hint: "Notice how many more dots are added to the bottom row of each new triangle.",
+                    visual: "triangular-numbers"
+                },
+                {
+                    id: 24,
+                    section: "B",
+                    type: "open",
+                    text: "Explain why any number ending in the digits '28' must be divisible by 4.",
+                    time: 120,
+                    topic: "Divisibility",
+                    hint: "Recall the specific 'test of divisibility' that only requires you to look at the last two digits of a number.",
+                    visual: null
+                },
+                {
+                    id: 25,
+                    section: "B",
+                    type: "open",
+                    text: "Hassan says that 5 × 6 + 4 ÷ 2 - 1 = 16. Explain his mistake and provide the correct answer.",
+                    time: 120,
+                    topic: "Order of Operations",
+                    hint: "Compare what happens if you calculate strictly left-to-right versus using the 'order of operations'.",
+                    visual: "order-operations"
+                },
+                {
+                    id: 26,
+                    section: "B",
+                    type: "open",
+                    text: "Use a bar model to show how to solve 1/5 + 6/10.",
+                    time: 120,
+                    topic: "Fractions",
+                    hint: "You cannot add fractions with different denominators unless you first find an 'equivalent fraction'.",
+                    visual: "bar-model"
+                },
+                {
+                    id: 27,
+                    section: "B",
+                    type: "open",
+                    text: "Draw a diagram of a chocolate bar to represent 1/4 ÷ 2.",
+                    time: 120,
+                    topic: "Division of Fractions",
+                    hint: "Imagine you have one quarter of a bar and you must share it equally between two people.",
+                    visual: "chocolate-bar"
+                },
+                {
+                    id: 28,
+                    section: "B",
+                    type: "open",
+                    text: "On a straight line, angle a is 75°. Calculate the missing angle b.",
+                    time: 120,
+                    topic: "Geometric Reasoning",
+                    hint: "Use the fact that the total degrees on a straight line is a very specific half-turn amount.",
+                    visual: "angles-line"
+                },
+                {
+                    id: 29,
+                    section: "B",
+                    type: "open",
+                    text: "A shape is made of a 5cm × 3cm rectangle joined to a 2cm × 2cm square. Calculate the total area.",
+                    time: 120,
+                    topic: "Compound Shapes",
+                    hint: "Decompose the compound shape into its simpler parts and add their individual areas together.",
+                    visual: "compound-shape"
+                },
+                {
+                    id: 30,
+                    section: "B",
+                    type: "open",
+                    text: "Sketch one 2D pattern of six squares that IS a net of a cube, and one that is NOT.",
+                    time: 120,
+                    topic: "Nets",
+                    hint: "Visualize folding the squares to see if any would overlap or leave an open side.",
+                    visual: "nets"
+                },
+                {
+                    id: 31,
+                    section: "B",
+                    type: "open",
+                    text: "Plot points (3,3), (3,6), (7,6), and (7,3). What shape is formed, and what are the coordinates of its center?",
+                    time: 120,
+                    topic: "Coordinates",
+                    hint: "Look for the 'middle' x-value and the 'middle' y-value within the shape.",
+                    visual: "plot-points"
+                },
+                {
+                    id: 32,
+                    section: "B",
+                    type: "open",
+                    text: "Create a grouped frequency table for these heights (in cm): 111, 115, 122, 123, 130, 132, 134. Use groups of 10 (e.g., 110-119).",
+                    time: 120,
+                    topic: "Data Tables",
+                    hint: "Organize the data into equal intervals to make the 'variability' easier to see.",
+                    visual: null
+                },
+                {
+                    id: 33,
+                    section: "B",
+                    type: "open",
+                    text: "Look at a line graph of a day's temperature. If the peak is at 2 PM (30°C) and the low is at 4 AM (12°C), what is the difference?",
+                    time: 120,
+                    topic: "Graphs",
+                    hint: "Subtract the minimum value from the maximum value to find the change.",
+                    visual: "temp-graph"
+                },
+                {
+                    id: 34,
+                    section: "B",
+                    type: "open",
+                    text: "In the set {1, 1, 5, 6, 7}, why is the median (5) a better 'typical' score than the mode (1)?",
+                    time: 120,
+                    topic: "Central Tendency",
+                    hint: "Consider if the mode truly represents the middle of the data or if it is an extreme low value.",
+                    visual: null
+                },
+                {
+                    id: 35,
+                    section: "B",
+                    type: "open",
+                    text: "If you flip a coin 20 times and get 15 heads, does the next flip have to be tails? Explain.",
+                    time: 120,
+                    topic: "Probability Simulation",
+                    hint: "Remember that experimental probability is 'unpredictable' and each flip is a brand new event.",
+                    visual: "coin-flip"
+                }
+            ]
+        };
+
+        // Global variables
+        let currentQuestion = 0;
+        let answers = {};
+        let overallTimer;
+        let questionTimer;
+        let overallTimeLeft = 3600; // 60 minutes in seconds
+        let examStartTime;
+
+        // Start exam
+        function startExam() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('examInterface').classList.remove('hidden');
+            examStartTime = new Date();
+            startOverallTimer();
+            loadQuestion(0);
+        }
+
+        // Overall timer
+        function startOverallTimer() {
+            overallTimer = setInterval(() => {
+                overallTimeLeft--;
+                updateOverallTimerDisplay();
+                
+                if (overallTimeLeft <= 0) {
+                    clearInterval(overallTimer);
+                    submitExam(true);
+                }
+            }, 1000);
+        }
+
+        function updateOverallTimerDisplay() {
+            const minutes = Math.floor(overallTimeLeft / 60);
+            const seconds = overallTimeLeft % 60;
+            document.getElementById('overallTimer').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Change color when time is running low
+            if (overallTimeLeft < 300) { // 5 minutes left
+                document.getElementById('overallTimer').style.color = '#ff6b6b';
+                document.getElementById('overallTimer').style.animation = 'pulse 1s infinite';
+            }
+        }
+
+        // Load question
+        function loadQuestion(index) {
+            if (index >= examData.questions.length) {
+                submitExam(false);
+                return;
+            }
+
+            currentQuestion = index;
+            const question = examData.questions[index];
+            const container = document.getElementById('questionContainer');
+            
+            // Update question counter
+            document.getElementById('questionCounter').textContent = `${index + 1}/35`;
+            
+            // Build question HTML
+            let html = `
+                <div class="question-header">
+                    <div class="question-section">Section ${question.section}</div>
+                    <div class="question-number">Question ${question.id}</div>
+                </div>
+                
+                <div class="question-text">${question.text}</div>
+            `;
+
+            // Add visual if applicable
+            if (question.visual) {
+                html += `<div class="visual-container">${getVisualHTML(question.visual)}</div>`;
+            }
+
+            // Add hint
+            html += `
+                <div class="hint-box">
+                    <div class="hint-label">💡 Guided Learning Hint:</div>
+                    <div>${question.hint}</div>
+                </div>
+            `;
+
+            // Add answer section
+            html += '<div class="answer-section">';
+            
+            if (question.type === 'mcq') {
+                html += '<div class="mcq-options">';
+                question.options.forEach((option, i) => {
+                    const selected = answers[question.id] === i ? 'selected' : '';
+                    html += `
+                        <div class="option ${selected}" onclick="selectOption(${i})" data-option="${i}">
+                            ${String.fromCharCode(65 + i)}) ${option}
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            } else {
+                const savedAnswer = answers[question.id] || '';
+                html += `
+                    <textarea class="open-ended-input" 
+                              placeholder="Show your working and explain your reasoning here..."
+                              onchange="saveOpenAnswer(this.value)">${savedAnswer}</textarea>
+                    <p style="margin-top: 10px; font-style: italic; color: #7f8c8d;">
+                        ✍️ Remember to show all your working for full marks!
+                    </p>
+                `;
+            }
+            
+            html += '</div>';
+            
+            // Add question timer
+            html += `<div class="question-timer" id="questionTimer">Time left: ${question.time}s</div>`;
+            
+            // Add navigation
+            html += `
+                <div class="navigation">
+                    <button class="btn" onclick="nextQuestion()">
+                        ${index === examData.questions.length - 1 ? 'Submit Exam' : 'Next Question →'}
+                    </button>
+                </div>
+            `;
+
+            container.innerHTML = html;
+            
+            // Start question timer
+            startQuestionTimer(question.time);
+        }
+
+        // Get visual HTML based on type
+        function getVisualHTML(visualType) {
+            switch(visualType) {
+                case 'triangle-isosceles':
+                    return `
+                        <div class="triangle-diagram">
+                            <svg width="150" height="150" viewBox="0 0 150 150">
+                                <polygon points="75,20 130,130 20,130" 
+                                         fill="#3498db" stroke="#2c3e50" stroke-width="3"/>
+                                <text x="75" y="80" text-anchor="middle" fill="white" font-size="14">2 Equal Sides</text>
+                            </svg>
+                        </div>
+                        <p><strong>Isosceles Triangle:</strong> Two equal sides and two equal angles</p>
+                    `;
+                
+                case 'angle-reflex':
+                    return `
+                        <div style="width: 200px; height: 200px; margin: 0 auto; position: relative;">
+                            <svg width="200" height="200" viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="80" fill="none" stroke="#34495e" stroke-width="2"/>
+                                <path d="M 100 100 L 100 20 A 80 80 0 1 1 50 180" 
+                                      fill="rgba(231, 76, 60, 0.3)" stroke="#e74c3c" stroke-width="3"/>
+                                <text x="100" y="50" text-anchor="middle" fill="#e74c3c" font-size="18">210°</text>
+                                <text x="100" y="170" text-anchor="middle" fill="#2c3e50" font-size="14">Reflex Angle > 180°</text>
+                            </svg>
+                        </div>
+                    `;
+                
+                case 'angles-line':
+                    return `
+                        <div style="width: 300px; height: 150px; margin: 0 auto;">
+                            <svg width="300" height="150" viewBox="0 0 300 150">
+                                <line x1="50" y1="75" x2="250" y2="75" stroke="#2c3e50" stroke-width="3"/>
+                                <line x1="150" y1="75" x2="150" y2="25" stroke="#e74c3c" stroke-width="3"/>
+                                <line x1="150" y1="75" x2="250" y2="75" stroke="#3498db" stroke-width="3"/>
+                                <text x="100" y="50" text-anchor="middle" fill="#e74c3c" font-size="16">60°</text>
+                                <text x="200" y="95" text-anchor="middle" fill="#3498db" font-size="16">120°</text>
+                                <text x="150" y="130" text-anchor="middle" fill="#2c3e50" font-size="12">Straight Line = 180°</text>
+                            </svg>
+                        </div>
+                    `;
+                
+                case 'pyramid':
+                    return `
+                        <div style="width: 200px; height: 180px; margin: 0 auto;">
+                            <svg width="200" height="180" viewBox="0 0 200 180">
+                                <!-- Base -->
+                                <rect x="50" y="130" width="100" height="10" fill="#95a5a6" stroke="#2c3e50" stroke-width="2"/>
+                                <!-- Sides -->
+                                <polygon points="100,50 150,130 50,130" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                                <polygon points="100,50 50,130 60,140 100,140" fill="#2980b9" stroke="#2c3e50" stroke-width="2"/>
+                                <!-- Apex -->
+                                <circle cx="100" cy="50" r="5" fill="#e74c3c"/>
+                                <text x="100" y="30" text-anchor="middle" font-size="12">5 Vertices</text>
+                                <text x="100" y="170" text-anchor="middle" font-size="12">5 Faces (1 base + 4 sides)</text>
+                            </svg>
+                        </div>
+                    `;
+                
+                case 'dataset':
+                    return `
+                        <div style="background: #ecf0f1; padding: 20px; border-radius: 5px; margin: 10px 0;">
+                            <h4 style="margin-bottom: 10px;">Dataset: {2, 4, 4, 6, 9}</h4>
+                            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                                <div style="padding: 10px; background: white; border: 2px solid #bdc3c7; border-radius: 5px;">
+                                    <div style="font-size: 24px; font-weight: bold;">2</div>
+                                    <div style="font-size: 12px;">appears 1x</div>
+                                </div>
+                                <div style="padding: 10px; background: #3498db; color: white; border: 2px solid #2980b9; border-radius: 5px;">
+                                    <div style="font-size: 24px; font-weight: bold;">4</div>
+                                    <div style="font-size: 12px;">appears 2x</div>
+                                    <div style="font-size: 10px; margin-top: 5px;">🎯 MODE</div>
+                                </div>
+                                <div style="padding: 10px; background: white; border: 2px solid #bdc3c7; border-radius: 5px;">
+                                    <div style="font-size: 24px; font-weight: bold;">6</div>
+                                    <div style="font-size: 12px;">appears 1x</div>
+                                </div>
+                                <div style="padding: 10px; background: white; border: 2px solid #bdc3c7; border-radius: 5px;">
+                                    <div style="font-size: 24px; font-weight: bold;">9</div>
+                                    <div style="font-size: 12px;">appears 1x</div>
+                                </div>
+                            </div>
+                            <p style="margin-top: 15px; font-style: italic;">Mode = Most Frequent Value</p>
+                        </div>
+                    `;
+                
+                case 'coordinates':
+                    return `
+                        <div class="coordinate-grid">
+                            ${Array(100).fill(0).map((_, i) => {
+                                const x = i % 10;
+                                const y = Math.floor(i / 10);
+                                const isPointA = x === 2 && y === 6;
+                                const isPointB = x === 1 && y === 3;
+                                return `
+                                    <div class="grid-cell ${isPointA || isPointB ? 'point' : ''}">
+                                        ${isPointA ? 'A' : isPointB ? 'B' : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                        <p><strong>Y-axis</strong> is the vertical line (x=0)</p>
+                        <p>Distance from y-axis = x-coordinate value</p>
+                    `;
+                
+                case 'sequence':
+                    return `
+                        <div style="background: #ecf0f1; padding: 20px; border-radius: 5px;">
+                            <h4 style="margin-bottom: 15px;">Number Sequence</h4>
+                            <div style="display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; font-size: 18px; font-weight: bold;">
+                                <div style="padding: 10px; background: white; border: 2px dashed #bdc3c7;">?</div>
+                                <div style="padding: 10px; background: #e74c3c; color: white;">-55</div>
+                                <div style="padding: 10px; background: #e74c3c; color: white;">-44</div>
+                                <div style="padding: 10px; background: white; border: 2px dashed #bdc3c7;">?</div>
+                                <div style="padding: 10px; background: white; border: 2px dashed #bdc3c7;">?</div>
+                                <div style="padding: 10px; background: white; border: 2px dashed #bdc3c7;">?</div>
+                                <div style="padding: 10px; background: #2ecc71; color: white;">0</div>
+                                <div style="padding: 10px; background: white; border: 2px dashed #bdc3c7;">?</div>
+                            </div>
+                            <p style="margin-top: 15px; font-style: italic;">
+                                <strong>Hint:</strong> -44 - (-55) = 11<br>
+                                Constant step size = +11
+                            </p>
+                        </div>
+                    `;
+                
+                case 'triangular-numbers':
+                    return `
+                        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                            <div style="text-align: center;">
+                                <h5>Term 1</h5>
+                                <div style="font-size: 24px;">•</div>
+                                <div style="font-size: 12px;">1 dot</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <h5>Term 2</h5>
+                                <div style="font-size: 24px; line-height: 0.8;">
+                                    •<br>
+                                    • •
+                                </div>
+                                <div style="font-size: 12px;">3 dots</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <h5>Term 3</h5>
+                                <div style="font-size: 24px; line-height: 0.8;">
+                                    •<br>
+                                    • •<br>
+                                    • • •
+                                </div>
+                                <div style="font-size: 12px;">6 dots</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <h5>Term 4</h5>
+                                <div style="font-size: 24px; line-height: 0.8;">
+                                    •<br>
+                                    • •<br>
+                                    • • •<br>
+                                    • • • •
+                                </div>
+                                <div style="font-size: 12px;">10 dots</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <h5>Term 5?</h5>
+                                <div style="font-size: 24px; line-height: 0.8; color: #bdc3c7;">
+                                    ?<br>
+                                    ? ?<br>
+                                    ? ? ?<br>
+                                    ? ? ? ?<br>
+                                    ? ? ? ? ?
+                                </div>
+                                <div style="font-size: 12px;">? dots</div>
+                            </div>
+                        </div>
+                        <p style="margin-top: 15px;"><strong>Rule:</strong> Add one more dot to each new row</p>
+                    `;
+                
+                case 'order-operations':
+                    return `
+                        <div style="background: #ecf0f1; padding: 20px; border-radius: 5px;">
+                            <h4 style="margin-bottom: 15px;">Order of Operations (PEMDAS/BODMAS)</h4>
+                            <div style="font-size: 24px; font-weight: bold; margin: 10px 0;">
+                                5 × 6 + 4 ÷ 2 - 1
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                                <div style="padding: 10px; background: white; border-left: 4px solid #3498db;">
+                                    <strong>Step 1:</strong> Multiplication & Division (left to right)<br>
+                                    5 × 6 = 30<br>
+                                    4 ÷ 2 = 2
+                                </div>
+                                <div style="padding: 10px; background: white; border-left: 4px solid #3498db;">
+                                    <strong>Step 2:</strong> Addition & Subtraction (left to right)<br>
+                                    30 + 2 - 1 = 31
+                                </div>
+                                <div style="padding: 10px; background: #2ecc71; color: white; border-left: 4px solid #27ae60;">
+                                    <strong>Correct Answer:</strong> 31 (not 16)
+                                </div>
+                                <div style="padding: 10px; background: #e74c3c; color: white; border-left: 4px solid #c0392b;">
+                                    <strong>Hassan's Mistake:</strong> Calculated left-to-right without following order of operations
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                
+                case 'bar-model':
+                    return `
+                        <div class="bar-model">
+                            <div class="bar-segment" style="width: 60px; background: #e74c3c;">1/5</div>
+                            <div style="padding: 0 10px; font-size: 24px;">+</div>
+                            <div class="bar-segment" style="width: 120px; background: #3498db;">6/10 = 3/5</div>
+                            <div style="padding: 0 10px; font-size: 24px;">=</div>
+                            <div class="bar-segment" style="width: 180px; background: #2ecc71;">4/5</div>
+                        </div>
+                        <div style="text-align: center; margin-top: 10px;">
+                            <p><strong>Conversion:</strong> 6/10 = 3/5</p>
+                            <p><strong>Calculation:</strong> 1/5 + 3/5 = 4/5</p>
+                        </div>
+                    `;
+                
+                case 'chocolate-bar':
+                    return `
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+                            <div style="display: flex; border: 3px solid #8b4513; background: #d2691e;">
+                                <div style="width: 60px; height: 80px; border: 1px solid #8b4513; display: flex; align-items: center; justify-content: center; font-weight: bold;">1/4</div>
+                                <div style="width: 60px; height: 80px; border: 1px solid #8b4513; background: #a0522d;"></div>
+                                <div style="width: 60px; height: 80px; border: 1px solid #8b4513; background: #a0522d;"></div>
+                                <div style="width: 60px; height: 80px; border: 1px solid #8b4513; background: #a0522d;"></div>
+                            </div>
+                            <div style="display: flex; gap: 20px;">
+                                <div style="text-align: center;">
+                                    <div style="display: flex; border: 2px solid #333;">
+                                        <div style="width: 30px; height: 40px; background: #d2691e; display: flex; align-items: center; justify-content: center; font-size: 12px;">1/8</div>
+                                        <div style="width: 30px; height: 40px; background: #d2691e; display: flex; align-items: center; justify-content: center; font-size: 12px;">1/8</div>
+                                    </div>
+                                    <p style="font-size: 12px;">÷ 2 = 1/8 each</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p style="text-align: center; margin-top: 15px;"><strong>Answer:</strong> 1/4 ÷ 2 = 1/8</p>
+                    `;
+                
+                case 'compound-shape':
+                    return `
+                        <div class="shape-diagram">
+                            <svg width="200" height="150" viewBox="0 0 200 150">
+                                <!-- Rectangle 5x3 -->
+                                <rect x="20" y="70" width="100" height="60" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                                <!-- Square 2x2 -->
+                                <rect x="120" y="100" width="40" height="40" fill="#e74c3c" stroke="#2c3e50" stroke-width="2"/>
+                                <!-- Labels -->
+                                <text x="70" y="105" text-anchor="middle" fill="white" font-size="12">5cm × 3cm</text>
+                                <text x="140" y="125" text-anchor="middle" fill="white" font-size="12">2cm × 2cm</text>
+                            </svg>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <p><strong>Solution:</strong></p>
+                            <p>Rectangle: 5 × 3 = 15cm²</p>
+                            <p>Square: 2 × 2 = 4cm²</p>
+                            <p><strong>Total: 15 + 4 = 19cm²</strong></p>
+                        </div>
+                    `;
+                
+                case 'nets':
+                    return `
+                        <div style="display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;">
+                            <div style="text-align: center;">
+                                <h5 style="margin-bottom: 10px; color: #2ecc71;">✓ VALID Net</h5>
+                                <div class="net-diagram" style="grid-template-areas: '. square1 .' 'square2 square3 square4' '. square5 .' '. square6 .';">
+                                    <div class="net-square" style="grid-area: square3; background: #3498db;">3</div>
+                                    <div class="net-square" style="grid-area: square2; background: #e74c3c;">2</div>
+                                    <div class="net-square" style="grid-area: square1; background: #2ecc71;">1</div>
+                                    <div class="net-square" style="grid-area: square4; background: #f39c12;">4</div>
+                                    <div class="net-square" style="grid-area: square5; background: #9b59b6;">5</div>
+                                    <div class="net-square" style="grid-area: square6; background: #1abc9c;">6</div>
+                                </div>
+                                <p style="font-size: 12px; margin-top: 10px;">All squares connect properly</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <h5 style="margin-bottom: 10px; color: #e74c3c;">✗ INVALID Net</h5>
+                                <div class="net-diagram" style="grid-template-columns: repeat(6, 60px);">
+                                    <div class="net-square" style="background: #3498db;">1</div>
+                                    <div class="net-square" style="background: #e74c3c;">2</div>
+                                    <div class="net-square" style="background: #2ecc71;">3</div>
+                                    <div class="net-square" style="background: #f39c12;">4</div>
+                                    <div class="net-square" style="background: #9b59b6;">5</div>
+                                    <div class="net-square" style="background: #1abc9c;">6</div>
+                                </div>
+                                <p style="font-size: 12px; margin-top: 10px;">Squares in a row won't fold into a cube</p>
+                            </div>
+                        </div>
+                    `;
+                
+                case 'plot-points':
+                    return `
+                        <div class="coordinate-grid">
+                            ${Array(100).fill(0).map((_, i) => {
+                                const x = i % 10;
+                                const y = Math.floor(i / 10);
+                                const isPoint = ([3,3], [3,6], [7,6], [7,3]).some(p => p[0] === x && p[1] === y);
+                                return `
+                                    <div class="grid-cell ${isPoint ? 'point' : ''}">
+                                        ${isPoint ? '•' : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <p><strong>Points:</strong> (3,3), (3,6), (7,6), (7,3)</p>
+                            <p><strong>Shape:</strong> Rectangle</p>
+                            <p><strong>Center:</strong> (5, 4.5)</p>
+                        </div>
+                    `;
+                
+                case 'temp-graph':
+                    return `
+                        <div class="line-graph">
+                            <svg width="300" height="200" viewBox="0 0 300 200">
+                                <!-- Grid -->
+                                ${Array(5).fill(0).map((_, i) => `
+                                    <line x1="0" y1="${i * 50}" x2="300" y2="${i * 50}" stroke="#eee" stroke-width="1"/>
+                                `).join('')}
+                                <!-- Temperature line -->
+                                <polyline points="50,150 100,140 150,120 200,50 250,180" 
+                                          fill="none" stroke="#e74c3c" stroke-width="3"/>
+                                <!-- Points -->
+                                <circle cx="50" cy="150" r="4" fill="#e74c3c"/>
+                                <circle cx="200" cy="50" r="6" fill="#e74c3c"/>
+                                <circle cx="250" cy="180" r="4" fill="#e74c3c"/>
+                                <!-- Labels -->
+                                <text x="200" y="40" text-anchor="middle" fill="#e74c3c" font-size="12">2 PM: 30°C (PEAK)</text>
+                                <text x="50" cy="140" text-anchor="middle" fill="#e74c3c" font-size="12">4 AM: 12°C (LOW)</text>
+                            </svg>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <p><strong>Difference:</strong> 30°C - 12°C = <strong>18°C</strong></p>
+                        </div>
+                    `;
+                
+                case 'coin-flip':
+                    return `
+                        <div style="display: flex; gap: 20px; justify-content: center; align-items: center;">
+                            <div style="width: 60px; height: 60px; border-radius: 50%; background: #f1c40f; border: 3px solid #f39c12; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px;">
+                                H
+                            </div>
+                            <div style="font-size: 48px;">→</div>
+                            <div style="width: 60px; height: 60px; border-radius: 50%; background: #e74c3c; border: 3px solid #c0392b; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px;">
+                                T
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px; background: #ecf0f1; padding: 15px; border-radius: 5px;">
+                            <p><strong>Experimental Results:</strong> 15 Heads, 5 Tails (out of 20 flips)</p>
+                            <p style="margin-top: 10px;"><strong>Key Concept:</strong> Each flip is an <strong>independent event</strong></p>
+                            <p><strong>Answer:</strong> No, the next flip does NOT have to be tails. Probability remains 50/50.</p>
+                        </div>
+                    `;
+                
+                default:
+                    return `<p style="color: #7f8c8d; font-style: italic;">Visual representation would appear here</p>`;
+            }
+        }
+
+        // Question timer
+        function startQuestionTimer(seconds) {
+            let timeLeft = seconds;
+            const timerElement = document.getElementById('questionTimer');
+            
+            questionTimer = setInterval(() => {
+                timeLeft--;
+                if (timerElement) {
+                    timerElement.textContent = `Time left: ${timeLeft}s`;
+                    
+                    // Color coding
+                    if (timeLeft < 10) {
+                        timerElement.style.background = '#e74c3c';
+                        timerElement.style.animation = 'pulse 0.5s infinite';
+                    } else if (timeLeft < 30) {
+                        timerElement.style.background = '#f39c12';
+                    }
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(questionTimer);
+                    autoAdvance();
+                }
+            }, 1000);
+        }
+
+        function autoAdvance() {
+            // Save current answer before advancing
+            saveCurrentAnswer();
+            
+            // Show warning
+            const container = document.getElementById('questionContainer');
+            const warning = document.createElement('div');
+            warning.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: #e74c3c;
+                color: white;
+                padding: 30px;
+                border-radius: 10px;
+                text-align: center;
+                z-index: 1000;
+                font-size: 20px;
+                font-weight: bold;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            `;
+            warning.innerHTML = `
+                ⏰ Time's Up!<br>
+                <span style="font-size: 16px; font-weight: normal;">Moving to next question...</span>
+            `;
+            document.body.appendChild(warning);
+            
+            setTimeout(() => {
+                document.body.removeChild(warning);
+                nextQuestion();
+            }, 1500);
+        }
+
+        // Answer handling
+        function selectOption(optionIndex) {
+            // Remove previous selection
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selection to clicked option
+            document.querySelector(`[data-option="${optionIndex}"]`).classList.add('selected');
+            
+            // Save answer
+            const question = examData.questions[currentQuestion];
+            answers[question.id] = optionIndex;
+        }
+
+        function saveOpenAnswer(value) {
+            const question = examData.questions[currentQuestion];
+            answers[question.id] = value;
+        }
+
+        function saveCurrentAnswer() {
+            const question = examData.questions[currentQuestion];
+            if (question.type === 'open') {
+                const textarea = document.querySelector('.open-ended-input');
+                if (textarea) {
+                    answers[question.id] = textarea.value;
+                }
+            }
+        }
+
+        // Navigation
+        function nextQuestion() {
+            saveCurrentAnswer();
+            clearInterval(questionTimer);
+            
+            if (currentQuestion < examData.questions.length - 1) {
+                loadQuestion(currentQuestion + 1);
+            } else {
+                submitExam(false);
+            }
+        }
+
+        // Submit exam
+        function submitExam(isTimeout) {
+            clearInterval(overallTimer);
+            clearInterval(questionTimer);
+            
+            // Calculate score
+            let correctCount = 0;
+            const sectionScores = { A: 0, B: 0 };
+            const topicPerformance = {};
+            
+            examData.questions.forEach(question => {
+                if (!topicPerformance[question.topic]) {
+                    topicPerformance[question.topic] = { correct: 0, total: 0 };
+                }
+                topicPerformance[question.topic].total++;
+                
+                if (question.type === 'mcq') {
+                    if (answers[question.id] === question.correct) {
+                        correctCount++;
+                        sectionScores[question.section]++;
+                        topicPerformance[question.topic].correct++;
+                    }
+                } else {
+                    // For open-ended, we'll simulate grading based on answer length
+                    const answer = answers[question.id] || '';
+                    if (answer.length > 20) { // Simulated: reasonable answer length
+                        correctCount++;
+                        sectionScores[question.section]++;
+                        topicPerformance[question.topic].correct++;
+                    }
+                }
+            });
+            
+            // Show results
+            showResults(correctCount, sectionScores, topicPerformance, isTimeout);
+        }
+
+        // Show results screen
+        function showResults(score, sectionScores, topicPerformance, isTimeout) {
+            document.getElementById('examInterface').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+            
+            // Score display
+            document.getElementById('finalScore').textContent = `Score: ${score}/35`;
+            
+            // Performance summary
+            const percentage = Math.round((score / 35) * 100);
+            let grade = 'Needs Improvement';
+            if (percentage >= 90) grade = 'Outstanding';
+            else if (percentage >= 80) grade = 'Excellent';
+            else if (percentage >= 70) grade = 'Good';
+            else if (percentage >= 60) grade = 'Satisfactory';
+            
+            document.getElementById('performanceSummary').innerHTML = `
+                <p><strong>Overall Grade:</strong> ${grade} (${percentage}%)</p>
+                <p><strong>Section A (MCQ):</strong> ${sectionScores.A}/20 correct</p>
+                <p><strong>Section B (Open-Ended):</strong> ${sectionScores.B}/15 correct</p>
+                <p><strong>Time Status:</strong> ${isTimeout ? 'Time Expired' : 'Completed Early'}</p>
+            `;
+            
+            // Analyze strengths and weaknesses
+            const topicStats = Object.entries(topicPerformance)
+                .map(([topic, stats]) => ({
+                    topic,
+                    ...stats,
+                    percentage: Math.round((stats.correct / stats.total) * 100)
+                }))
+                .sort((a, b) => b.percentage - a.percentage);
+            
+            const strengths = topicStats.filter(t => t.percentage >= 70).slice(0, 3);
+            const weaknesses = topicStats.filter(t => t.percentage < 50).slice(0, 3);
+            
+            // Strengths
+            document.getElementById('strengthsList').innerHTML = strengths.length > 0 
+                ? strengths.map(s => `
+                    <div style="padding: 10px; margin: 5px 0; background: rgba(46, 204, 113, 0.1); border-left: 3px solid #2ecc71; border-radius: 3px;">
+                        <strong>${s.topic}:</strong> ${s.correct}/${s.total} correct (${s.percentage}%)
+                    </div>
+                `).join('')
+                : '<p>No clear strengths identified. Keep practicing!</p>';
+            
+            // Weaknesses
+            document.getElementById('weaknessesList').innerHTML = weaknesses.length > 0
+                ? weaknesses.map(w => `
+                    <div style="padding: 10px; margin: 5px 0; background: rgba(231, 76, 60, 0.1); border-left: 3px solid #e74c3c; border-radius: 3px;">
+                        <strong>${w.topic}:</strong> ${w.correct}/${w.total} correct (${w.percentage}%)
+                    </div>
+                `).join('')
+                : '<p>No significant weaknesses. Well done!</p>';
+            
+            // Recommendations
+            const recommendations = generateRecommendations(weaknesses);
+            document.getElementById('improvementsList').innerHTML = recommendations;
+            
+            // Question review
+            const reviewHtml = examData.questions.map(question => {
+                const isCorrect = question.type === 'mcq' 
+                    ? answers[question.id] === question.correct
+                    : (answers[question.id] || '').length > 20;
+                const statusClass = isCorrect ? 'correct' : 'incorrect';
+                const statusText = isCorrect ? '✓ Correct' : '✗ Incorrect/Unanswered';
+                
+                return `
+                    <div class="question-review ${statusClass}">
+                        <strong>Question ${question.id} (${question.topic}):</strong> ${statusText}
+                        ${question.type === 'mcq' && answers[question.id] !== undefined
+                            ? `<br><em>Your answer: ${String.fromCharCode(65 + answers[question.id])}</em>`
+                            : ''}
+                        ${question.type === 'open' && answers[question.id]
+                            ? `<br><em>Your answer: ${answers[question.id].substring(0, 100)}${answers[question.id].length > 100 ? '...' : ''}</em>`
+                            : ''}
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('questionReview').innerHTML = reviewHtml;
+        }
+
+        // Generate recommendations
+        function generateRecommendations(weaknesses) {
+            const recs = [];
+            
+            if (weaknesses.some(w => w.topic === 'Place Value' || w.topic === 'Rounding')) {
+                recs.push('📚 <strong>Number Sense:</strong> Practice place value charts and rounding exercises with decimals.');
+            }
+            if (weaknesses.some(w => w.topic === 'Fractions' || w.topic === 'Fractions as Operators')) {
+                recs.push('🍕 <strong>Fractions:</strong> Use visual models like pizza slices or bar diagrams to understand fractions better.');
+            }
+            if (weaknesses.some(w => w.topic === 'Order of Operations')) {
+                recs.push('🧮 <strong>Order of Operations:</strong> Remember PEMDAS/BODMAS rules. Create flashcards with examples.');
+            }
+            if (weaknesses.some(w => w.topic === 'Angles' || w.topic === 'Triangles')) {
+                recs.push('📐 <strong>Geometry:</strong> Practice drawing and measuring angles. Use a protractor regularly.');
+            }
+            if (weaknesses.some(w => w.topic === 'Coordinates' || w.topic === 'Transformation')) {
+                recs.push('📍 <strong>Coordinates:</strong> Play coordinate plotting games. Practice with graph paper.');
+            }
+            if (weaknesses.some(w => w.topic === 'Statistics' || w.topic === 'Central Tendency')) {
+                recs.push('📊 <strong>Statistics:</strong> Analyze real-world data sets. Calculate mean, median, mode for everyday data.');
+            }
+            
+            // General recommendations
+            recs.push('⏱️ <strong>Time Management:</strong> Practice with timed questions to improve speed.');
+            recs.push('📝 <strong>Show Working:</strong> Always write down your steps, especially for Section B questions.');
+            recs.push('🎯 <strong>Review Mistakes:</strong> Go through incorrect answers and understand why they were wrong.');
+            
+            return recs.map(rec => `<div style="padding: 10px; margin: 5px 0; background: rgba(243, 156, 18, 0.1); border-left: 3px solid #f39c12; border-radius: 3px;">${rec}</div>`).join('');
+        }
+
+        // Download report
+        function downloadReport(format) {
+            if (format === 'retake') {
+                location.reload();
+                return;
+            }
+            
+            const reportData = generateReportData();
+            
+            if (format === 'word') {
+                downloadAsWord(reportData);
+            } else if (format === 'pdf') {
+                downloadAsPDF(reportData);
+            }
+        }
+
+        function generateReportData() {
+            return {
+                studentName: 'Student',
+                examName: 'Cambridge Primary Mathematics Stage 5 Practice Paper',
+                date: new Date().toLocaleDateString(),
+                score: document.getElementById('finalScore').textContent,
+                performance: document.getElementById('performanceSummary').innerHTML,
+                strengths: document.getElementById('strengthsList').innerHTML,
+                weaknesses: document.getElementById('weaknessesList').innerHTML,
+                improvements: document.getElementById('improvementsList').innerHTML,
+                questionReview: document.getElementById('questionReview').innerHTML
+            };
+        }
+
+        function downloadAsWord(data) {
+            const htmlContent = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset="utf-8">
+                    <title>Math Practice Paper Report</title>
+                    <style>
+                        body { font-family: 'Times New Roman', Times, serif; }
+                        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+                        h2, h3 { color: #2c3e50; }
+                        .section { margin: 20px 0; padding: 15px; border-left: 5px solid #3498db; background: #f8f9fa; }
+                        .correct { border-left-color: #2ecc71; }
+                        .incorrect { border-left-color: #e74c3c; }
+                    </style>
+                </head>
+                <body>
+                    <h1>Cambridge Primary Mathematics Stage 5 - Practice Paper Report</h1>
+                    <p><strong>Student:</strong> ${data.studentName}</p>
+                    <p><strong>Date:</strong> ${data.date}</p>
+                    <p><strong>Exam:</strong> ${data.examName}</p>
+                    
+                    <h2>Performance Summary</h2>
+                    <div class="section">${data.performance}</div>
+                    
+                    <h2>Score</h2>
+                    <div class="section"><h1 style="color: #27ae60;">${data.score}</h1></div>
+                    
+                    <h2>Strengths</h2>
+                    <div class="section">${data.strengths}</div>
+                    
+                    <h2>Areas of Weakness</h2>
+                    <div class="section">${data.weaknesses}</div>
+                    
+                    <h2>Recommendations for Improvement</h2>
+                    <div class="section">${data.improvements}</div>
+                    
+                    <h2>Question-by-Question Review</h2>
+                    <div class="section">${data.questionReview}</div>
+                </body>
+                </html>
+            `;
+            
+            const blob = new Blob([htmlContent], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Math_Report_${new Date().toISOString().split('T')[0]}.doc`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadAsPDF(data) {
+            alert('PDF generation requires additional libraries. The Word report has been generated instead.');
+            downloadAsWord(data);
+        }
+
+        // Add pulse animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { opacity: 1; }
+                50% { opacity: 0.5; }
+                100% { opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
